@@ -1,0 +1,38 @@
+{
+	"schemaVersion": 1,
+	"id": "peecehorizons",
+	"version": "${version}",
+	"name": "PeeceHorizons",
+	"description": "Paints Distant Horizons LOD terrain onto Xaero's Minimap and Xaero's World Map, but only where Xaero has no explored terrain. Real Xaero terrain always wins.",
+	"authors": [
+		"PeeceKeeeper42"
+	],
+	"contact": {
+		"homepage": "https://github.com/PeeceKeeper42/PeeceHorizons",
+		"sources": "https://github.com/PeeceKeeper42/PeeceHorizons"
+	},
+	"license": "MIT",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"com.peecekeeper42.peecehorizons.PeeceHorizons"
+		]
+	},
+	"mixins": [
+		{
+			"config": "peecehorizons.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.2",
+		"java": ">=25",
+		"fabric-api": "*"
+	},
+	"suggests": {
+		"distanthorizons": ">=3.3.3",
+		"xaerominimap": ">=26.6.2",
+		"xaeroworldmap": ">=1.47.2"
+	}
+}

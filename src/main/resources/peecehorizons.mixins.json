@@ -1,0 +1,15 @@
+{
+	"required": true,
+	"minVersion": "0.8",
+	"package": "com.peecekeeper42.peecehorizons.mixin",
+	"plugin": "com.peecekeeper42.peecehorizons.mixin.PeeceMixinPlugin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"WorldMapRegistryMixin",
+		"MinimapRegistryMixin",
+		"LeafTextureMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

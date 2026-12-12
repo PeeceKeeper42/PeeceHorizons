@@ -1,0 +1,24 @@
+.gradle/
+build/
+run/
+out/
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+bin/
+.classpath
+.project
+.settings/
+
+# Local, closed-source dependency jars. See libs/README.md.
+libs/*.jar
+
+# Generated test profiles
+run-production/
+test-profile/
+
+# Local logs and crash reports
+logs/
+crash-reports/

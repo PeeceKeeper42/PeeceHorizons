@@ -1,0 +1,101 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+	id 'maven-publish'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+	archivesName = project.mod_id
+}
+
+repositories {
+	// Loom already provides the Minecraft, Fabric and Mojang repositories.
+}
+
+loom {
+	splitEnvironmentSourceSets()
+
+	mods {
+		"peecehorizons" {
+			sourceSet sourceSets.main
+			sourceSet sourceSets.client
+		}
+	}
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+	// Exact local jars; compile-only so API drift fails the build instead of being hidden.
+	compileOnly files(
+		'libs/xaerominimap-fabric-26.2-26.6.2.jar',
+		'libs/xaeroworldmap-fabric-26.2-1.47.2.jar',
+		'libs/xaerolib-fabric-26.2-1.8.5.jar',
+		'libs/DistantHorizons-3.3.3-26.2-fabric-neoforge.jar'
+	)
+
+	// Dev test profile: the real Xaero/Distant Horizons jars in runClient.
+	// xaerolib is bundled inside the Xaero jars and must not be added twice.
+	localRuntime files(
+		'libs/xaerominimap-fabric-26.2-26.6.2.jar',
+		'libs/xaeroworldmap-fabric-26.2-1.47.2.jar',
+		'libs/DistantHorizons-3.3.3-26.2-fabric-neoforge.jar'
+	)
+
+	// Production test profile: same mods, but loaded as production jars by a real Fabric Loader.
+	productionRuntimeMods "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+	productionRuntimeMods files(
+		'libs/xaerominimap-fabric-26.2-26.6.2.jar',
+		'libs/xaeroworldmap-fabric-26.2-1.47.2.jar',
+		'libs/DistantHorizons-3.3.3-26.2-fabric-neoforge.jar'
+	)
+}
+
+// Starts the built, remapped mod under a production Fabric Loader in run-production/.
+// This catches remapping or fabric.mod.json problems that the dev classpath launch cannot show.
+tasks.register("runClientProduction", net.fabricmc.loom.task.prod.ClientProductionRunTask) {
+	runDir = layout.projectDirectory.dir("run-production")
+}
+
+processResources {
+	def version = project.version
+	inputs.property "version", version
+
+	filesMatching("fabric.mod.json") {
+		expand "version": version
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 25
+	it.options.encoding = 'UTF-8'
+}
+
+java {
+	withSourcesJar()
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}
+
+jar {
+	def projectName = project.name
+	inputs.property "projectName", projectName
+
+	from("LICENSE") {
+		rename { "${it}_$projectName" }
+	}
+}
+
+publishing {
+	publications {
+		create("mavenJava", MavenPublication) {
+			from components.java
+		}
+	}
+	repositories {
+	}
+}
